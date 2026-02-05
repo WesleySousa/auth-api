@@ -1,5 +1,6 @@
 package br.com.wsstecnologia.auth_api.controllers;
 
+import br.com.wsstecnologia.auth_api.dtos.LoginResponseDto;
 import br.com.wsstecnologia.auth_api.dtos.LoginUserDto;
 import br.com.wsstecnologia.auth_api.dtos.RegisterUserDto;
 import br.com.wsstecnologia.auth_api.entities.User;
@@ -32,12 +33,12 @@ public class AuthenticationController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<LoginResponse> authenticate(@RequestBody LoginUserDto loginUserDto) {
+    public ResponseEntity<LoginResponseDto> authenticate(@RequestBody LoginUserDto loginUserDto) {
         User authenticatedUser = authenticationService.authenticate(loginUserDto);
 
         String jwtToken = jwtService.generateToken(authenticatedUser);
 
-        LoginResponse loginResponse = new LoginResponse();
+        LoginResponseDto loginResponse = new LoginResponseDto();
         loginResponse.setToken(jwtToken);
         loginResponse.setExpiresIn(jwtService.getExpirationTime());
 

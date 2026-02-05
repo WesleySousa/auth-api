@@ -1,6 +1,6 @@
-package br.com.wsstecnologia.auth_api.controllers;
+package br.com.wsstecnologia.auth_api.dtos;
 
-public class LoginResponse {
+public class LoginResponseDto {
 
     private String token;
     private long expiresIn;
